@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: zyeloe-bridge
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: ZYELOE_API_BASE_URL
+        sync: false
+      - key: ZYELOE_PAIRING_CODE
+        sync: false
+      - key: ZYELOE_DEVICE_NAME
+        sync: false
+      - key: ZYELOE_DEVICE_ID
+        sync: false
+      - key: ZYELOE_PLATFORM
+        value: PC
+      - key: ZYELOE_HEARTBEAT_MS
+        value: "30000"
